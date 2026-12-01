@@ -43,7 +43,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
     <main className="max-w-5xl mx-auto px-6 py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <nav className="text-sm text-ink/50 mb-6">
-        <Link href="/" className="hover:text-forest">Home</Link> / <Link href="/shop" className="hover:text-forest">Shop</Link> / <span>{p.name}</span>
+        <Link href="/" className="hover:text-forest">Home</Link> / <Link href="/ayurveda/shop" className="hover:text-forest">Shop</Link> / <span>{p.name}</span>
       </nav>
       <div className="grid md:grid-cols-2 gap-12">
         <div className="bg-gradient-to-br from-cream to-white rounded-3xl aspect-square flex items-center justify-center text-6xl font-serif text-forest/20 border border-forest/10">
@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
           <h2 className="text-2xl font-serif text-forest mb-6">Related Products</h2>
           <div className="grid md:grid-cols-4 gap-4">
             {related.map((r) => (
-              <Link key={r.product} href={`/shop/${r.category}/${r.product}`}
+              <Link key={r.product} href={`/ayurveda/shop/${r.category}/${r.product}`}
                 className="p-4 rounded-2xl border border-forest/10 hover:shadow-lg transition">
                 <div className="aspect-square bg-cream rounded-xl mb-3 flex items-center justify-center text-4xl font-serif text-forest/20">{r.name[0]}</div>
                 <p className="font-medium text-forest text-sm">{r.name}</p>

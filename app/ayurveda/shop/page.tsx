@@ -7,7 +7,7 @@ export default function ShopPage() {
         <h1 className="text-4xl font-serif text-forest mb-8">Ayurvedic Shop</h1>
         <div className="grid md:grid-cols-3 gap-6">
           {PRODUCTS.map((p) => (
-            <Link key={p.product} href={`/shop/${p.category}/${p.product}`} className="bg-white p-6 rounded-2xl border border-forest/10 hover:shadow-xl transition">
+            <Link key={p.product} href={`/ayurveda/shop/${p.category}/${p.product}`} className="bg-white p-6 rounded-2xl border border-forest/10 hover:shadow-xl transition">
               <div className="h-40 bg-cream rounded-xl mb-4 flex items-center justify-center text-4xl font-serif text-forest/20">{p.name[0]}</div>
               <h3 className="text-xl font-serif text-forest">{p.name}</h3>
               <p className="text-saffron font-semibold mt-2">₹{p.price}</p>

@@ -37,7 +37,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ proble
         ) : (
           <div className="grid md:grid-cols-2 gap-4">
             {matches.map((p) => (
-              <Link key={p.product} href={`/shop/${p.category}/${p.product}`}
+              <Link key={p.product} href={`/ayurveda/shop/${p.category}/${p.product}`}
                 className="p-6 rounded-2xl border border-forest/10 hover:shadow-lg transition">
                 <p className="font-serif text-xl text-forest">{p.name}</p>
                 <p className="text-saffron mt-1">₹{p.price}</p>

@@ -1,71 +1,61 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
-const phoneNumber = "7080798688";
-const whatsappLink = "https://wa.me/917080798688";
+export const metadata: Metadata = {
+  title: "संपर्क करें | Yog Maya Ashram",
+  description:
+    "योग माया आश्रम और श्री जगदम्बा ट्रस्ट से पूजा, सदस्यता, सेवा सहयोग या सामान्य जानकारी के लिए संपर्क करें।",
+};
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-cream px-5 py-16 sm:py-24">
-      <section className="mx-auto max-w-xl rounded-3xl border border-maroon/10 bg-white p-6 shadow-xl sm:p-10">
-        <p className="text-center text-sm font-semibold tracking-wide text-saffron">
-          आस्था • सेवा • साधना
-        </p>
+    <main className="min-h-screen bg-cream px-5 py-16 text-ink sm:px-8 sm:py-24">
+      <div className="mx-auto max-w-4xl">
+        <Link href="/" className="text-sm font-medium text-maroon underline hover:text-saffron">
+          ← मुख्य पृष्ठ पर वापस जाएँ
+        </Link>
 
-        <h1 className="mt-3 text-center font-serif text-3xl text-maroon sm:text-4xl">
-          संपर्क करें
-        </h1>
+        <div className="mt-8 rounded-3xl border border-maroon/10 bg-white p-8 shadow-lg sm:p-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-saffron">
+            CONTACT &amp; SUPPORT
+          </p>
+          <h1 className="mt-3 font-serif text-4xl text-maroon sm:text-5xl">संपर्क एवं सहायता</h1>
+          <p className="mt-4 text-base leading-8 text-ink/70">
+            पूजा बुकिंग, ध्यान सत्र, सदस्यता आवेदन या ट्रस्ट की सेवाओं से जुड़ी किसी भी अधिकृत जानकारी के लिए नीचे दिए गए माध्यमों का उपयोग करें।
+          </p>
 
-        <h2 className="mt-5 text-center text-lg font-semibold text-ink">
-          प्रदीपानंद जगदंबा परिवार ट्रस्ट
-        </h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="rounded-2xl border border-maroon/10 bg-cream p-5">
+              <h2 className="font-serif text-xl text-maroon">आश्रम व ट्रस्ट</h2>
+              <p className="mt-2 text-sm leading-7 text-ink/70">
+                प्रदीपानंद जगदंबा परिवार ट्रस्ट · योग माया आश्रम
+              </p>
+            </div>
+            <div className="rounded-2xl border border-maroon/10 bg-cream p-5">
+              <h2 className="font-serif text-xl text-maroon">ऑनलाइन सेवाएँ</h2>
+              <p className="mt-2 text-sm leading-7 text-ink/70">
+                अनुरोध व आवेदन की स्थिति के लिए{" "}
+                <Link href="/dashboard" className="font-semibold text-maroon underline">
+                  सदस्य डैशबोर्ड
+                </Link>{" "}
+                देखें।
+              </p>
+            </div>
+          </div>
 
-        <p className="mt-2 text-center leading-7 text-ink/70">
-          योग माया आश्रम से संबंधित जानकारी, पूजा एवं अनुष्ठान के
-          अनुरोध के लिए हमसे संपर्क करें।
-        </p>
-
-        <div className="mt-8 rounded-2xl border border-maroon/10 bg-cream p-5 text-center">
-          <p className="text-sm text-ink/70">मोबाइल नंबर</p>
-
-          <a
-            href={`tel:+91${phoneNumber}`}
-            className="mt-2 inline-block text-2xl font-bold tracking-wide text-maroon hover:underline"
-            aria-label={`कॉल करें ${phoneNumber}`}
-          >
-            {phoneNumber}
-          </a>
-
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <a
-              href={`tel:+91${phoneNumber}`}
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-maroon px-5 py-3 font-semibold text-white transition hover:bg-maroon/90"
-            >
-              कॉल करें
-            </a>
-
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#167b45] px-5 py-3 font-semibold text-white transition hover:bg-[#12683a]"
-            >
-              WhatsApp करें
-            </a>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/booking" className="rounded-full bg-maroon px-6 py-3 text-sm font-semibold text-white hover:bg-saffron">
+              बुकिंग अनुरोध
+            </Link>
+            <Link href="/membership/apply" className="rounded-full border border-maroon/25 px-6 py-3 text-sm font-semibold text-maroon hover:border-maroon">
+              सदस्यता आवेदन
+            </Link>
+            <Link href="/donate" className="rounded-full border border-maroon/25 px-6 py-3 text-sm font-semibold text-maroon hover:border-maroon">
+              दान विवरण
+            </Link>
           </div>
         </div>
-
-        <p className="mt-5 text-center text-sm leading-6 text-ink/60">
-          संपर्क करने से पहले अपने प्रश्न या सेवा की आवश्यकता तैयार रखें।
-          पूजा या अन्य सेवा की उपलब्धता की पुष्टि ट्रस्ट से करें।
-        </p>
-
-        <Link
-          href="/"
-          className="mt-8 block text-center text-sm font-semibold text-saffron hover:underline"
-        >
-          ← मुख्य वेबसाइट पर वापस जाएँ
-        </Link>
-      </section>
+      </div>
     </main>
   );
 }

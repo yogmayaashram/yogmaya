@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -27,8 +26,35 @@ import {
   Landmark,
   Video,
   Waves,
+  MapPin,
+  Phone,
+  Mail,
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+
+// --- CUSTOM BRAND LOGO COMPONENT ---
+const BrandLogo = ({ className = "h-11 w-11" }) => (
+  <svg 
+    viewBox="0 0 100 100" 
+    className={className} 
+    fill="none" 
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <linearGradient id="goldGradient" x1="0" y1="0" x2="100" y2="100">
+        <stop offset="0%" stopColor="#F5D995" />
+        <stop offset="50%" stopColor="#E8C47C" />
+        <stop offset="100%" stopColor="#CF923D" />
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="48" stroke="url(#goldGradient)" strokeWidth="2" />
+    <circle cx="50" cy="50" r="42" stroke="url(#goldGradient)" strokeWidth="0.5" strokeDasharray="4 4" />
+    <path d="M50 20 C 35 30, 25 45, 25 65 L 75 65 C 75 45, 65 30, 50 20 Z" stroke="url(#goldGradient)" strokeWidth="1.5" fill="rgba(232, 196, 124, 0.05)" />
+    <path d="M30 65 L 30 75 L 70 75 L 70 65" stroke="url(#goldGradient)" strokeWidth="1.5" />
+    <path d="M40 75 L 40 85 L 60 85 L 60 75" stroke="url(#goldGradient)" strokeWidth="1.5" />
+    <text x="50" y="58" textAnchor="middle" fill="url(#goldGradient)" fontSize="24" fontFamily="serif" fontWeight="bold">ॐ</text>
+  </svg>
+);
 
 const services = [
   {
@@ -36,8 +62,7 @@ const services = [
     number: "01",
     title: "पूजा एवं अनुष्ठान",
     subtitle: "Puja & Sanskar",
-    description:
-      "परिवार और जीवन के शुभ अवसरों के लिए पूजा सेवाओं की जानकारी पाएँ और अपनी बुकिंग का अनुरोध भेजें।",
+    description: "परिवार और जीवन के शुभ अवसरों के लिए पूजा सेवाओं की जानकारी पाएँ और अपनी बुकिंग का अनुरोध भेजें।",
     href: "/puja",
     action: "पूजा सेवाएँ देखें",
     tone: "saffron",
@@ -47,8 +72,7 @@ const services = [
     number: "02",
     title: "गौसेवा एवं पशुशाला",
     subtitle: "Gau Seva",
-    description:
-      "गौसेवा के उद्देश्य, देखभाल और सहयोग के तरीकों को जानें। अपनी क्षमता के अनुसार सेवा से जुड़ें।",
+    description: "गौसेवा के उद्देश्य, देखभाल और सहयोग के तरीकों को जानें। अपनी क्षमता के अनुसार सेवा से जुड़ें।",
     href: "/pashushala",
     action: "गौशाला के बारे में",
     tone: "green",
@@ -58,8 +82,7 @@ const services = [
     number: "03",
     title: "ध्यान एवं साधना",
     subtitle: "Meditation",
-    description:
-      "शांत दिनचर्या, ध्यान अभ्यास और उपलब्ध कार्यक्रमों के बारे में पढ़ें। अपनी साधना के लिए अगला कदम चुनें।",
+    description: "शांत दिनचर्या, ध्यान अभ्यास और उपलब्ध कार्यक्रमों के बारे में पढ़ें। अपनी साधना के लिए अगला कदम चुनें।",
     href: "/meditation",
     action: "ध्यान केंद्र देखें",
     tone: "blue",
@@ -69,8 +92,7 @@ const services = [
     number: "04",
     title: "लाइव आरती एवं दर्शन",
     subtitle: "Live Darshan",
-    description:
-      "प्रकाशित लाइव कार्यक्रमों और उपलब्ध YouTube प्रसारण को एक ही स्थान से देखें।",
+    description: "प्रकाशित लाइव कार्यक्रमों और उपलब्ध YouTube प्रसारण को एक ही स्थान से देखें।",
     href: "/live",
     action: "लाइव दर्शन खोलें",
     tone: "rose",
@@ -80,8 +102,7 @@ const services = [
     number: "05",
     title: "आयुर्वेद समाधान",
     subtitle: "Ayurveda",
-    description:
-      "आयुर्वेद से जुड़ी सामग्री और उत्पादों की जानकारी देखें। स्वास्थ्य संबंधी निर्णय योग्य चिकित्सक से सलाह लेकर करें।",
+    description: "आयुर्वेद से जुड़ी सामग्री और उत्पादों की जानकारी देखें। स्वास्थ्य संबंधी निर्णय योग्य चिकित्सक से सलाह लेकर करें।",
     href: "/ayurveda",
     action: "आयुर्वेद देखें",
     tone: "green",
@@ -91,8 +112,7 @@ const services = [
     number: "06",
     title: "सदस्यता एवं समुदाय",
     subtitle: "Membership",
-    description:
-      "ट्रस्ट की गतिविधियों से जुड़ने, सदस्यता आवेदन करने और अपने आवेदन की स्थिति देखने के लिए आगे बढ़ें।",
+    description: "ट्रस्ट की गतिविधियों से जुड़ने, सदस्यता आवेदन करने और अपने आवेदन की स्थिति देखने के लिए आगे बढ़ें।",
     href: "/membership/apply",
     action: "सदस्यता जानें",
     tone: "gold",
@@ -136,6 +156,7 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#fffaf2] text-[#2a1715] selection:bg-[#f2c66d] selection:text-[#40120f]">
+      {/* TOP BAR */}
       <div className="relative z-[60] bg-[#4a1517] px-4 py-2 text-center text-[11px] font-medium tracking-[0.12em] text-[#f7e7c3] sm:text-xs">
         <span className="inline-flex items-center justify-center gap-2">
           <Sparkles className="h-3.5 w-3.5 text-[#e9bd66]" />
@@ -146,53 +167,38 @@ export default function HomePage() {
         </span>
       </div>
 
+      {/* HEADER */}
       <header className="absolute inset-x-0 top-[34px] z-50 border-b border-white/15 bg-[#210c0d]/45 text-white backdrop-blur-xl">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link
-            href="/"
-            onClick={closeMenu}
-            className="group flex min-w-0 items-center gap-3"
-            aria-label="Yog Maya Ashram home"
-          >
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#e8c47c]/70 bg-gradient-to-br from-[#f5d995] via-[#cf923d] to-[#8e321e] text-xl text-[#4a1517] shadow-lg">
-              ॐ
+          <Link href="/" onClick={closeMenu} className="group flex min-w-0 items-center gap-3" aria-label="Yog Maya Ashram home">
+            {/* REPLACED WITH CUSTOM LOGO */}
+            <span className="shrink-0 rounded-full shadow-lg">
+              <BrandLogo className="h-11 w-11" />
             </span>
             <span className="min-w-0">
-              <span className="block truncate font-serif text-xl leading-none tracking-wide sm:text-2xl">
-                Yog Maya
-              </span>
+              <span className="block truncate font-serif text-xl leading-none tracking-wide sm:text-2xl">Yog Maya</span>
               <span className="mt-1 block truncate text-[9px] font-semibold uppercase tracking-[0.22em] text-[#f0d69f] sm:text-[10px]">
                 श्री जगदम्बा ट्रस्ट
               </span>
             </span>
           </Link>
 
-          <nav
-            className="hidden items-center gap-5 text-[13px] font-medium text-white/85 xl:flex"
-            aria-label="मुख्य नेविगेशन"
-          >
+          <nav className="hidden items-center gap-5 text-[13px] font-medium text-white/85 xl:flex" aria-label="मुख्य नेविगेशन">
             <Link href="/about" className="hover:text-[#f4cd7b]">ट्रस्ट परिचय</Link>
             <Link href="/puja" className="hover:text-[#f4cd7b]">पूजा सेवाएँ</Link>
             <Link href="/pashushala" className="hover:text-[#f4cd7b]">गौसेवा</Link>
             <Link href="/meditation" className="hover:text-[#f4cd7b]">ध्यान</Link>
             <Link href="/live" className="inline-flex items-center gap-1.5 hover:text-[#f4cd7b]">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-400" />
-              लाइव दर्शन
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-400" /> लाइव दर्शन
             </Link>
             <Link href="/ayurveda" className="hover:text-[#f4cd7b]">आयुर्वेद</Link>
           </nav>
 
           <div className="hidden items-center gap-2 md:flex">
-            <Link
-              href="/auth/login"
-              className="rounded-full border border-white/30 px-4 py-2.5 text-xs font-semibold hover:border-[#f4cd7b] hover:text-[#f4cd7b]"
-            >
+            <Link href="/auth/login" className="rounded-full border border-white/30 px-4 py-2.5 text-xs font-semibold hover:border-[#f4cd7b] hover:text-[#f4cd7b]">
               लॉगिन
             </Link>
-            <Link
-              href="/donate"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#f4d18a] to-[#d79a47] px-5 py-2.5 text-xs font-bold text-[#481517] shadow-lg transition hover:-translate-y-0.5"
-            >
+            <Link href="/donate" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#f4d18a] to-[#d79a47] px-5 py-2.5 text-xs font-bold text-[#481517] shadow-lg transition hover:-translate-y-0.5">
               सेवा सहयोग <Heart className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -210,11 +216,7 @@ export default function HomePage() {
         </div>
 
         {menuOpen && (
-          <nav
-            id="mobile-navigation"
-            className="border-t border-white/10 bg-[#321013]/95 px-5 py-4 shadow-2xl backdrop-blur-xl md:hidden"
-            aria-label="मोबाइल नेविगेशन"
-          >
+          <nav id="mobile-navigation" className="border-t border-white/10 bg-[#321013]/95 px-5 py-4 shadow-2xl backdrop-blur-xl md:hidden" aria-label="मोबाइल नेविगेशन">
             <div className="mx-auto grid max-w-7xl gap-1">
               {[
                 ["ट्रस्ट परिचय", "/about"],
@@ -228,12 +230,7 @@ export default function HomePage() {
                 ["सदस्य लॉगिन", "/auth/login"],
                 ["दान एवं सहयोग", "/donate"],
               ].map(([label, href]) => (
-                <Link
-                  key={href}
-                  href={href}
-                  onClick={closeMenu}
-                  className="rounded-xl px-3 py-3 text-sm text-white/90 hover:bg-white/10 hover:text-[#f4cd7b]"
-                >
+                <Link key={href} href={href} onClick={closeMenu} className="rounded-xl px-3 py-3 text-sm text-white/90 hover:bg-white/10 hover:text-[#f4cd7b]">
                   {label} <ArrowRight className="ml-2 inline h-3.5 w-3.5" />
                 </Link>
               ))}
@@ -242,18 +239,20 @@ export default function HomePage() {
         )}
       </header>
 
+      {/* HERO SECTION */}
       <section className="relative isolate flex min-h-[760px] items-center overflow-hidden bg-[#260e10] pb-32 pt-36 sm:min-h-[820px] sm:pb-36 sm:pt-40 lg:min-h-[850px]">
         <div className="absolute inset-0 -z-20">
+          {/* REPLACED WITH MAHARAJ JI IMAGE */}
           <img
-            src="https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=2200&q=85"
-            alt=""
-            aria-hidden="true"
+            src="https://i.ibb.co/6P0q6Z3/pradeepanand-maharaj.jpg" 
+            alt="Shree Pradeepanand Maharaj"
             fetchPriority="high"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-[center_20%] opacity-80 mix-blend-luminosity"
           />
         </div>
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(30,8,10,.94)_0%,rgba(48,13,15,.82)_42%,rgba(46,12,13,.35)_100%)]" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(30,8,10,.96)_0%,rgba(48,13,15,.85)_45%,rgba(46,12,13,.4)_100%)]" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#fffaf2_0%,rgba(255,250,242,0)_28%,rgba(20,5,7,.12)_100%)]" />
+        
         <div className="absolute right-[-130px] top-36 -z-10 h-[480px] w-[480px] rounded-full border border-[#e6bd72]/25 sm:right-[-70px] sm:h-[600px] sm:w-[600px] lg:right-[4%]" />
         <div className="absolute right-[-80px] top-48 -z-10 h-[380px] w-[380px] rounded-full border border-[#e6bd72]/15 sm:right-[-20px] sm:h-[500px] sm:w-[500px] lg:right-[8%]" />
 
@@ -261,11 +260,7 @@ export default function HomePage() {
           <motion.div
             initial="hidden"
             animate="visible"
-            variants={
-              reduceMotion
-                ? undefined
-                : { visible: { transition: { staggerChildren: 0.12 } } }
-            }
+            variants={reduceMotion ? undefined : { visible: { transition: { staggerChildren: 0.12 } } }}
             className="relative z-10 max-w-3xl"
           >
             <motion.div
@@ -306,7 +301,7 @@ export default function HomePage() {
             >
               श्री जगदम्बा ट्रस्ट के अंतर्गत योग माया आश्रम, पूजा-अनुष्ठान,
               गौसेवा, ध्यान और आध्यात्मिक अध्ययन से जुड़ने का आपका स्वागत है।
-              अपनी श्रद्धा के अनुरूप सेवा का मार्ग चुनें।
+              पूज्य श्री प्रदीपानंद महाराज जी के मार्गदर्शन में अपनी श्रद्धा के अनुरूप सेवा का मार्ग चुनें।
             </motion.p>
 
             <motion.div
@@ -314,17 +309,11 @@ export default function HomePage() {
               transition={{ duration: 0.7 }}
               className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
             >
-              <Link
-                href="/puja"
-                className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#f5d895] to-[#dca04e] px-7 py-4 text-sm font-bold text-[#481517] shadow-lg transition hover:-translate-y-1"
-              >
+              <Link href="/puja" className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#f5d895] to-[#dca04e] px-7 py-4 text-sm font-bold text-[#481517] shadow-lg transition hover:-translate-y-1">
                 पूजा सेवा देखें
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link
-                href="/live"
-                className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/5 px-7 py-4 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/15"
-              >
+              <Link href="/live" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/5 px-7 py-4 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/15">
                 <PlayCircle className="h-4 w-4 text-[#f4d18a]" />
                 लाइव दर्शन
               </Link>
@@ -393,11 +382,7 @@ export default function HomePage() {
           </motion.div>
         </div>
 
-        <a
-          href="#seva"
-          className="absolute bottom-14 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-[#5c3026]/75 transition hover:text-[#7b2d26] sm:flex"
-          aria-label="मुख्य सेवाएँ देखें"
-        >
+        <a href="#seva" className="absolute bottom-14 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-[#5c3026]/75 transition hover:text-[#7b2d26] sm:flex" aria-label="मुख्य सेवाएँ देखें">
           <span className="grid h-9 w-9 place-items-center rounded-full border border-[#7b2d26]/20 bg-white/55">
             <ArrowDown className="h-4 w-4" />
           </span>
@@ -405,6 +390,7 @@ export default function HomePage() {
         </a>
       </section>
 
+      {/* TRUST BAR */}
       <section className="relative z-10 -mt-7 px-4 sm:px-6">
         <div className="mx-auto grid max-w-6xl overflow-hidden rounded-2xl border border-[#e9d8b9] bg-white shadow-xl sm:grid-cols-3">
           {[
@@ -412,35 +398,25 @@ export default function HomePage() {
             { icon: HeartHandshake, title: "सेवा में सहभागिता", text: "अपनी रुचि के अनुसार जुड़ें" },
             { icon: ShieldCheck, title: "स्पष्ट जानकारी", text: "आवेदन, बुकिंग और दान विवरण" },
           ].map((item, i) => (
-            <div
-              key={item.title}
-              className={`flex items-center gap-4 px-5 py-5 sm:px-7 sm:py-6 ${
-                i ? "border-t border-[#efe4d0] sm:border-l sm:border-t-0" : ""
-              }`}
-            >
+            <div key={item.title} className={`flex items-center gap-4 px-5 py-5 sm:px-7 sm:py-6 ${i ? "border-t border-[#efe4d0] sm:border-l sm:border-t-0" : ""}`}>
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#f8edda] text-[#8b3926]">
                 <item.icon className="h-5 w-5" />
               </span>
               <span>
-                <span className="block font-serif text-lg font-semibold text-[#4a1517]">
-                  {item.title}
-                </span>
-                <span className="mt-1 block text-xs leading-5 text-[#785e55]">
-                  {item.text}
-                </span>
+                <span className="block font-serif text-lg font-semibold text-[#4a1517]">{item.title}</span>
+                <span className="mt-1 block text-xs leading-5 text-[#785e55]">{item.text}</span>
               </span>
             </div>
           ))}
         </div>
       </section>
 
+      {/* SEVA SECTION */}
       <section id="seva" className="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-28 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-14 max-w-2xl text-center sm:mb-16">
             <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em] text-[#9a5a31] sm:text-xs">
-              <span className="h-px w-7 bg-[#cda45c]" />
-              आपकी सेवा-यात्रा
-              <span className="h-px w-7 bg-[#cda45c]" />
+              <span className="h-px w-7 bg-[#cda45c]" /> आपकी सेवा-यात्रा <span className="h-px w-7 bg-[#cda45c]" />
             </span>
             <h2 className="mt-4 font-serif text-4xl font-semibold leading-tight text-[#4a1517] sm:text-5xl md:text-6xl">
               सेवा के मार्ग अनेक,
@@ -463,37 +439,20 @@ export default function HomePage() {
                 transition={{ duration: 0.5, delay: i * 0.045 }}
                 className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-[26px] border border-[#eadbc4] bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-[#d9b978] hover:shadow-xl sm:p-8"
               >
-                <div className="absolute right-6 top-5 font-serif text-4xl text-[#eadcc5]/65">
-                  {service.number}
-                </div>
-                <div
-                  className={`mb-7 grid h-14 w-14 place-items-center rounded-2xl ${
-                    service.tone === "green"
-                      ? "bg-[#eaf1e7] text-[#426545]"
-                      : service.tone === "blue"
-                        ? "bg-[#e8eef5] text-[#4e6382]"
-                        : service.tone === "rose"
-                          ? "bg-[#f8e6e2] text-[#9a4238]"
-                          : service.tone === "gold"
-                            ? "bg-[#f8edda] text-[#956321]"
-                            : "bg-[#f9e9d9] text-[#a74c2b]"
+                <div className="absolute right-6 top-5 font-serif text-4xl text-[#eadcc5]/65">{service.number}</div>
+                <div className={`mb-7 grid h-14 w-14 place-items-center rounded-2xl ${
+                    service.tone === "green" ? "bg-[#eaf1e7] text-[#426545]" : 
+                    service.tone === "blue" ? "bg-[#e8eef5] text-[#4e6382]" : 
+                    service.tone === "rose" ? "bg-[#f8e6e2] text-[#9a4238]" : 
+                    service.tone === "gold" ? "bg-[#f8edda] text-[#956321]" : "bg-[#f9e9d9] text-[#a74c2b]"
                   }`}
                 >
                   <service.icon className="h-6 w-6" strokeWidth={1.7} />
                 </div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#a16c45]">
-                  {service.subtitle}
-                </p>
-                <h3 className="mt-2 font-serif text-2xl font-semibold text-[#4a1517]">
-                  {service.title}
-                </h3>
-                <p className="mt-3 flex-1 text-sm leading-7 text-[#765e55]">
-                  {service.description}
-                </p>
-                <Link
-                  href={service.href}
-                  className="mt-6 inline-flex w-fit items-center gap-2 border-b border-[#d4b578] pb-1 text-sm font-bold text-[#7b2d26] transition hover:gap-3 hover:text-[#a64b2b]"
-                >
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#a16c45]">{service.subtitle}</p>
+                <h3 className="mt-2 font-serif text-2xl font-semibold text-[#4a1517]">{service.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-7 text-[#765e55]">{service.description}</p>
+                <Link href={service.href} className="mt-6 inline-flex w-fit items-center gap-2 border-b border-[#d4b578] pb-1 text-sm font-bold text-[#7b2d26] transition hover:gap-3 hover:text-[#a64b2b]">
                   {service.action} <ArrowRight className="h-4 w-4" />
                 </Link>
               </motion.article>
@@ -502,14 +461,14 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* LIVE DARSHAN SECTION */}
       <section className="relative overflow-hidden bg-[#451619] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-10">
         <div className="absolute -right-32 -top-40 h-[420px] w-[420px] rounded-full border border-[#e7c27a]/15" />
         <div className="absolute -right-16 -top-24 h-[300px] w-[300px] rounded-full border border-[#e7c27a]/15" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_.8fr] lg:gap-20">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-[#e7c27a]/30 bg-white/5 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#f1d89f]">
-              <span className="h-2 w-2 rounded-full bg-red-400" />
-              Online darshan
+              <span className="h-2 w-2 rounded-full bg-red-400" /> Online darshan
             </span>
             <h2 className="mt-6 font-serif text-4xl font-semibold leading-tight sm:text-5xl md:text-6xl">
               श्रद्धा की डोर,
@@ -522,16 +481,10 @@ export default function HomePage() {
               जाँचें।
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/live"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#f1d18a] px-6 py-3 text-sm font-bold text-[#4a1517] hover:bg-white"
-              >
+              <Link href="/live" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#f1d18a] px-6 py-3 text-sm font-bold text-[#4a1517] hover:bg-white">
                 <PlayCircle className="h-4 w-4" /> लाइव पृष्ठ खोलें
               </Link>
-              <Link
-                href="/booking"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
-              >
+              <Link href="/booking" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10">
                 <CalendarDays className="h-4 w-4 text-[#f1d18a]" /> बुकिंग अनुरोध
               </Link>
             </div>
@@ -542,9 +495,7 @@ export default function HomePage() {
             <div className="relative overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-br from-[#73332b] to-[#281012] p-7 sm:p-9">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.16em] text-[#f0ce84]">
-                    दर्शन · साधना · शांति
-                  </p>
+                  <p className="text-xs font-semibold tracking-[0.16em] text-[#f0ce84]">दर्शन · साधना · शांति</p>
                   <h3 className="mt-3 font-serif text-3xl">आरती से जुड़ें</h3>
                 </div>
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[#e7c27a]/25 bg-white/5">
@@ -556,15 +507,12 @@ export default function HomePage() {
                   <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-[#e7c27a]/45 bg-black/15">
                     <PlayCircle className="h-8 w-8 text-[#f0ce84]" strokeWidth={1.2} />
                   </span>
-                  <p className="mt-3 text-xs text-white/60">
-                    प्रसारण की उपलब्धता लाइव पृष्ठ पर देखें
-                  </p>
+                  <p className="mt-3 text-xs text-white/60">प्रसारण की उपलब्धता लाइव पृष्ठ पर देखें</p>
                 </div>
               </div>
               <div className="flex items-center justify-between gap-4 text-xs text-white/60">
                 <span className="inline-flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-[#e7c27a]" />
-                  प्रकाशित स्रोत से प्रसारण
+                  <ShieldCheck className="h-4 w-4 text-[#e7c27a]" /> प्रकाशित स्रोत से प्रसारण
                 </span>
                 <Link href="/live" className="inline-flex items-center gap-1 font-bold text-[#f0ce84] hover:text-white">
                   अभी देखें <ArrowRight className="h-3.5 w-3.5" />
@@ -575,6 +523,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ABOUT / PURPOSE SECTION */}
       <section className="px-5 py-24 sm:px-8 sm:py-28 lg:px-10">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="relative mx-auto w-full max-w-xl">
@@ -584,9 +533,7 @@ export default function HomePage() {
                 <div className="grid h-24 w-24 place-items-center rounded-full border border-[#b27a3c]/50 bg-[#fff9ec]/70">
                   <span className="font-serif text-5xl text-[#7b2d26]">ॐ</span>
                 </div>
-                <p className="mt-8 text-[10px] font-bold uppercase tracking-[0.24em] text-[#986538]">
-                  Our guiding thought
-                </p>
+                <p className="mt-8 text-[10px] font-bold uppercase tracking-[0.24em] text-[#986538]">Our guiding thought</p>
                 <h3 className="mt-3 max-w-md font-serif text-4xl font-semibold leading-tight text-[#4a1517] sm:text-5xl">
                   सेवा में विनम्रता,
                   <br />
@@ -597,9 +544,7 @@ export default function HomePage() {
                   से जुड़ने का अवसर।
                 </p>
                 <div className="mt-7 flex items-center gap-3 text-xs font-semibold text-[#7b2d26]">
-                  <span className="h-px w-8 bg-[#c6a05e]" />
-                  श्री जगदम्बा ट्रस्ट
-                  <span className="h-px w-8 bg-[#c6a05e]" />
+                  <span className="h-px w-8 bg-[#c6a05e]" /> श्री जगदम्बा ट्रस्ट <span className="h-px w-8 bg-[#c6a05e]" />
                 </div>
               </div>
             </div>
@@ -654,6 +599,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* STEPS SECTION */}
       <section className="border-y border-[#eadbc4] bg-[#f6eddf] px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
@@ -686,6 +632,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* CTA SECTION */}
       <section className="px-5 py-24 sm:px-8 sm:py-28 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
           <div className="relative overflow-hidden rounded-[28px] bg-[#4a1517] p-8 text-white sm:p-10 lg:p-12">
@@ -741,6 +688,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* FAQ SECTION */}
       <section className="bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
           <div>
@@ -770,17 +718,13 @@ export default function HomePage() {
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   aria-expanded={openFaq === i}
                 >
-                  <span className="font-serif text-lg font-semibold text-[#4a1517] sm:text-xl">
-                    {faq.q}
-                  </span>
+                  <span className="font-serif text-lg font-semibold text-[#4a1517] sm:text-xl">{faq.q}</span>
                   <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#e5d2b2] text-[#7b2d26] transition ${openFaq === i ? "rotate-180 bg-[#f6eddf]" : ""}`}>
                     <ChevronDown className="h-4 w-4" />
                   </span>
                 </button>
                 {openFaq === i && (
-                  <p className="max-w-2xl pb-6 pr-10 text-sm leading-7 text-[#765e55]">
-                    {faq.a}
-                  </p>
+                  <p className="max-w-2xl pb-6 pr-10 text-sm leading-7 text-[#765e55]">{faq.a}</p>
                 )}
               </div>
             ))}
@@ -788,27 +732,41 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* FOOTER WITH NEW DATA */}
       <footer className="bg-[#210c0e] px-5 pb-8 pt-16 text-white sm:px-8 sm:pt-20 lg:px-10">
         <div className="mx-auto max-w-7xl">
-          <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-[1.3fr_.7fr_.7fr_1fr] lg:gap-12">
+          <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-[1.3fr_.7fr_.7fr_1.2fr] lg:gap-12">
+            
+            {/* BRAND */}
             <div>
               <Link href="/" className="inline-flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-full border border-[#e8c47c]/50 bg-gradient-to-br from-[#f5d995] to-[#cf923d] font-serif text-xl text-[#4a1517]">
-                  ॐ
-                </span>
+                <BrandLogo className="h-12 w-12" />
                 <span>
                   <span className="block font-serif text-2xl">Yog Maya</span>
-                  <span className="mt-1 block text-[9px] uppercase tracking-[0.2em] text-[#e8c47c]">
-                    श्री जगदम्बा ट्रस्ट
-                  </span>
+                  <span className="mt-1 block text-[9px] uppercase tracking-[0.2em] text-[#e8c47c]">श्री जगदम्बा ट्रस्ट</span>
                 </span>
               </Link>
               <p className="mt-5 max-w-sm text-sm leading-7 text-white/55">
                 पूजा, गौसेवा, ध्यान और आध्यात्मिक गतिविधियों से जुड़ने के लिए
                 ट्रस्ट का डिजिटल प्रवेश-द्वार।
               </p>
+              <div className="mt-6 space-y-3 text-sm text-white/65">
+                <p className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e8c47c]" />
+                  Yogmaya Ashram, Jaymohani, Majhagain, Chandauli, Uttar Pradesh, India 232111
+                </p>
+                <p className="flex items-center gap-3">
+                  <Phone className="h-4 w-4 shrink-0 text-[#e8c47c]" />
+                  <a href="tel:+917080798688" className="hover:text-white transition">+91 70807 98688</a>
+                </p>
+                <p className="flex items-center gap-3">
+                  <Mail className="h-4 w-4 shrink-0 text-[#e8c47c]" />
+                  <a href="mailto:info@yogmaya.net" className="hover:text-white transition">info@yogmaya.net</a>
+                </p>
+              </div>
             </div>
 
+            {/* LINKS */}
             <div>
               <h3 className="font-serif text-xl text-[#f0ce84]">सेवाएँ</h3>
               <ul className="mt-5 space-y-3 text-sm text-white/65">
@@ -819,7 +777,6 @@ export default function HomePage() {
                 <li><Link className="hover:text-white" href="/ayurveda">आयुर्वेद</Link></li>
               </ul>
             </div>
-
             <div>
               <h3 className="font-serif text-xl text-[#f0ce84]">ट्रस्ट</h3>
               <ul className="mt-5 space-y-3 text-sm text-white/65">
@@ -831,29 +788,30 @@ export default function HomePage() {
               </ul>
             </div>
 
-            <div>
-              <h3 className="font-serif text-xl text-[#f0ce84]">सहायता और नीतियाँ</h3>
-              <p className="mt-5 text-sm leading-7 text-white/55">
-                आवेदन, बुकिंग या भुगतान करने से पहले संबंधित पृष्ठ पर दिए गए
-                नियम और आधिकारिक विवरण पढ़ें।
+            {/* AUTHORISED PERSON */}
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <h3 className="font-serif text-lg text-[#f0ce84]">अधिकृत संपर्क व्यक्ति</h3>
+              <p className="mt-3 text-sm font-semibold text-white">श्री प्रदीपानंद महाराज</p>
+              <p className="mt-1 text-xs leading-5 text-white/55">(Shree Pradeepanand Maharaj)</p>
+              <div className="mt-4 h-px w-full bg-white/10" />
+              <p className="mt-4 text-xs leading-6 text-white/65">
+                वेबसाइट पर दी गई जानकारी और संपर्क विवरण के संबंध में किसी भी प्रश्न के लिए आप उपरोक्त नंबर या ईमेल पर संपर्क कर सकते हैं।
               </p>
-              <div className="mt-4 flex flex-wrap gap-3 text-xs text-white/65">
-                <Link className="underline decoration-white/20 underline-offset-4 hover:text-white" href="/privacy">गोपनीयता नीति</Link>
-                <Link className="underline decoration-white/20 underline-offset-4 hover:text-white" href="/terms">नियम एवं शर्तें</Link>
-              </div>
             </div>
+
           </div>
 
           <div className="flex flex-col gap-3 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} श्री जगदम्बा ट्रस्ट / Yog Maya Ashram. सर्वाधिकार सुरक्षित।</p>
-            <p className="inline-flex items-center gap-1.5">
-              <Heart className="h-3.5 w-3.5 text-[#e8c47c]" />
-              श्रद्धा, सेवा और सम्मान के साथ
-            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link className="underline decoration-white/20 underline-offset-4 hover:text-white" href="/privacy">गोपनीयता नीति</Link>
+              <Link className="underline decoration-white/20 underline-offset-4 hover:text-white" href="/terms">नियम एवं शर्तें</Link>
+            </div>
           </div>
         </div>
       </footer>
 
+      {/* MOBILE BOTTOM NAV */}
       <div className="fixed inset-x-3 bottom-3 z-40 grid grid-cols-3 gap-2 rounded-2xl border border-[#e6d3b4] bg-[#fffaf2]/95 p-2 shadow-xl backdrop-blur-xl sm:hidden">
         <Link href="/puja" className="flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-bold text-[#6f2725]">
           <Sun className="h-4 w-4" /> पूजा
